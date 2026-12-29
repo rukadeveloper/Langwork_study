@@ -1,0 +1,42 @@
+Agent에 대한 이해
+
+- LLM의 한계
+
+- tool의 개념
+
+- LangChain의 create_agent()
+
+- tool_call
+
+Agent (Custom Agent, Custom Tool) 사용하여 특정 회사에 대한 투자 적격을 LLM이 판단하여 알려주도록 해본다.
+
+DuckDuckgo search Tool : pip install ddgs
+
+# 회사 정보를 웹에서 찾는 툴을 만들 것
+# 회사가 상장했는지? 회사의 주식 심볼(ticker)는 무엇인지? 찾아보는 툴
+# 가령 A라는 회사에 대한 정보를 찾고자 하면, agent에 의해 툴은 A가 어떤 회사인지에 대해 검색을 수행한다.
+# 위 동작은 다른 API를 통해 다룬다. 뉴스나 현금 흐름이나 주가 실적등 모든 것에 대해 찾아본다.
+
+AlphaVantaga API (주식회사정보)
+
+https://www.alphavantage.co/ -> API 키 발급
+
+Free plan은 하루에 25 requests, 1초에 1 requests
+
+환경 변수 등록 ALPHA_VANTAGE_API_KEY=I7*************
+
+- 회사 심볼을 알아내기 위한 툴
+
+- 손익계산서를 위한 툴
+
+- 뉴스 심리지수를 위한 툴
+
+- 회사개요를 위한 툴
+
+- 주가정보 툴
+
+yahoo finance 패키지 사용 (회사 금융 정보) -> pip install yfinance 
+
+SQLToolkit : LLM이 데이터베이스와 연동 
+
+샘플 데이터베이스 : https://www.dropbox.com/scl/fi/ja3xxtojs4is9oteovd6j/movies.sqlite?rlkey=hcomrb2yez52147ocs2o4vmyi&st=s8mr314l&dl=1
