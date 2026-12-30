@@ -48,7 +48,7 @@ class StockMarketSymbolSearchTool(BaseTool):
 
     # Tool 호출 시 실행되는 함수
     def _run(self, query):
-        print('[StockMarketSymbolSearchTool 호출] query=', f"{RED}query{RESET}")
+        print('[StockMarketSymbolSearchTool 호출] query=', f"{RED}{query}{RESET}")
         result = ddg_search(query)
         print(f"\nStockMarketSymbolSearchTool 호출 결과\n{GREEN}{result}{RESET}")
         return result
@@ -67,7 +67,7 @@ def search_stock_symbol(query):
     It takes a query as an argument
     """
 
-    print('[StockMarketSymbolSearchTool 호출] query=', f"{RED}query{RESET}")
+    print('[StockMarketSymbolSearchTool 호출] query=', f"{RED}{query}{RESET}")
     result = ddg_search(query)
     print(f"\nStockMarketSymbolSearchTool 호출 결과\n{GREEN}{result}{RESET}")
     return result
@@ -221,7 +221,7 @@ class CompanyStockPerformanceTool(BaseTool):
                 "weekly_bars": weekly_bars
             }
 
-            print("CompanyStockPerformanceTool 호출 결과\n{GREEN}{result}{RESET}")
+            print(f"CompanyStockPerformanceTool 호출 결과\n{GREEN}{result}{RESET}")
             return result
         except Exception as e:
             return f"ERROR while fetching stock performance for {symbol}: {e}"
@@ -229,8 +229,7 @@ class CompanyStockPerformanceTool(BaseTool):
 agent = create_agent(
     model=llm,
     tools=[
-        # StockMarketSymbolSearchTool(), # 이 Tool은 회사의 주식 심볼을 알아내는데 사용
-        search_stock_symbol, # @tool로 정의한 함수는 Tool 객체로 변환됨
+        StockMarketSymbolSearchTool(),
         CompanyOverviewTool(),
         CompanyIncomeStatementTool(),
         CompanyStockPerformanceTool()
@@ -238,16 +237,21 @@ agent = create_agent(
 )
 
 prompt = """
-  Give me financial information on Cloudflare's stock,
-  considering its financials, income statements and stock performance
-  and help me analyze if it's a potential good investment.
+    Give me financial information on Cloudflare's stock,
+    considering its financials, income statements and stock performance
+    and help me analyze if it's a potential good investment.
 """
 
 if __name__ == "__main__":
-    print(f"좋아하는 색은 {RED}빨강색{RESET} {BLUE}파랑색{RESET} {YELLOW}노랑색{RESET} {GREEN}초록색{RESET} 입니다.")
-
-    result = agent.invoke({
-        "messages": [{"role": "user", "content": prompt}]
-    })
-
-    print('>', result['messages'][-1].content)
+    # print(f"좋아하는 색은 {RED}빨강색{RESET} {BLUE}파랑색{RESET} {YELLOW}노랑색{RESET} {GREEN}초록색{RESET} 입니다.")
+    # print(ddg_search("엔비디아의 스톡 심볼을 알려줘."))
+  agent.invoke(
+    {
+      "messages": [
+         {
+           "role": "user",
+           "content": prompt
+         }
+      ]
+    }
+  )
