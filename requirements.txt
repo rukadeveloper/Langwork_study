@@ -267,9 +267,9 @@ python-magic==0.4.27
 python-multipart==0.0.32
 python-oxmsg==0.0.2
 pytz==2026.5
-pywin32==312
-pywin32-ctypes==0.2.3
-pywinpty==3.1.0
+pywin32==312; sys_platform == "win32"
+pywin32-ctypes==0.2.3; sys_platform == "win32"
+pywinpty==3.1.0; sys_platform == "win32"
 pyyaml==6.0.3
 pyzmq==27.2.0
 rapidfuzz==3.14.6
